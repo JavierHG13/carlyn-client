@@ -88,6 +88,7 @@ export const Footer: React.FC = () => {
 
           <Link to="#servicios" style={footerLinkStyle}>Servicios</Link>
           <Link to="#barberos" style={footerLinkStyle}>Barberos</Link>
+          <Link to="/sucursal-cercana" style={footerLinkStyle}>Sucursal más cercana</Link>
         </div>
 
         <div>

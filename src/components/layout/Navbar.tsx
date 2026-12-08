@@ -339,6 +339,7 @@ const Navbar: React.FC<NavbarProps> = ({ transparent = false }) => {
               )}
             </div>
             <Link to="/nostros" style={navLinkStyle}>Nosotros</Link>
+            <Link to="/sucursal-cercana" style={navLinkStyle}>Sucursales</Link>
           </div>
         )}
 
@@ -538,6 +539,7 @@ const Navbar: React.FC<NavbarProps> = ({ transparent = false }) => {
           <Link to="/" style={navLinkStyle} onClick={() => setMobileMenuOpen(false)}>Inicio</Link>
            <Link to="/productos" style={navLinkStyle} onClick={() => setMobileMenuOpen(false)}>Productos</Link>
           <Link to="/servicios" style={navLinkStyle} onClick={() => setMobileMenuOpen(false)}>Servicios</Link>
+          <Link to="/sucursal-cercana" style={navLinkStyle} onClick={() => setMobileMenuOpen(false)}>Sucursales</Link>
           <Link to="/contacto" style={navLinkStyle} onClick={() => setMobileMenuOpen(false)}>Contacto</Link>
           <button
             style={{ ...pillButtonStyle, width: 'fit-content' }}

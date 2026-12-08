@@ -32,6 +32,7 @@ import { AdminKnowledgeProposal } from './pages/admin/AdminKnowledgeProposal';
 import { BarberoDashboard } from "./pages/barbero/BarberoDashboard";
 import { LegalPage } from "./pages/public/LegalPage";
 import { Contacto } from "./pages/public/Contacto";
+import { SucursalCercana } from "./pages/public/SucursalCercana";
 
 
 import { MisCitas } from "./pages/cliente/MisCitas";
@@ -66,6 +67,7 @@ function AppRoutes() {
           <Route path="/alexa" element={<AlexaLink />} />
           <Route path="/alexa/vincular" element={<AlexaVincular />} />
           <Route path="/contacto" element={<Contacto />} />
+          <Route path="/sucursal-cercana" element={<SucursalCercana />} />
           <Route path="/politica-de-privacidad" element={<LegalPage type="privacy" />} />
           <Route path="/terminos-y-condiciones" element={<LegalPage type="terms" />} />
 

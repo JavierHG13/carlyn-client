@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faFacebook, faInstagram } from '@fortawesome/free-brands-svg-icons';
 import {
   faArrowRight,
   faCalendarCheck,
@@ -443,6 +444,34 @@ export const Home: React.FC = () => {
               ))}
             </motion.div>
           </motion.div>
+        </div>
+      </section>
+      <section id="redes-sociales" style={{ ...sectionStyle, backgroundColor: '#111111', color: '#FFFFFF' }}>
+        <div style={sectionInnerStyle}>
+          <div style={sectionHeaderStyle}>
+            <div>
+              <div style={{ ...smallLabelStyle, color: '#FFC629' }}>Conecta con nosotros</div>
+              <h2 style={{ ...sectionTitleStyle, color: '#FFFFFF', letterSpacing: 1 }}>Nuestras redes sociales</h2>
+              <p style={{ ...sectionTextStyle, color: 'rgba(255,255,255,0.75)' }}>Mantente al día con nuestros últimos trabajos, promociones y contenido exclusivo.</p>
+            </div>
+            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+              <a href="https://www.instagram.com/carlyn_barberia/" target="_blank" rel="noopener noreferrer" style={{ ...ghostButtonStyle, textDecoration: 'none' }}><FontAwesomeIcon icon={faInstagram} /> @carlyn_barberia</a>
+              <a href="https://www.facebook.com/CarlynBarberiaVip/" target="_blank" rel="noopener noreferrer" style={{ ...ghostButtonStyle, textDecoration: 'none' }}><FontAwesomeIcon icon={faFacebook} /> Barberías Carlyn</a>
+            </div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 20 }}>
+            {[
+              { tipo: 'Reel', texto: '“En Carlyn Barbería, cada cliente VIP recibe más que un servicio: vive una experiencia a su altura.”' },
+              { tipo: 'Post', texto: '“CORTE DE CABELLO PARA TODAS LAS EDADES. Asesoramiento, atención personalizada y privada.”' },
+            ].map((publicacion) => (
+              <a key={publicacion.tipo} href="https://www.instagram.com/carlyn_barberia/" target="_blank" rel="noopener noreferrer" style={{ border: '1px solid rgba(255,198,41,0.4)', color: '#FFFFFF', padding: 28, textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: 18 }}>
+                <span style={{ color: '#FFC629', fontWeight: 700 }}><FontAwesomeIcon icon={faInstagram} /> @carlyn_barberia</span>
+                <span style={{ color: '#FFC629', fontSize: 12, fontWeight: 900, letterSpacing: 2, textTransform: 'uppercase' }}>{publicacion.tipo}</span>
+                <span style={{ fontSize: 19, lineHeight: 1.6, flex: 1 }}>{publicacion.texto}</span>
+                <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: 13 }}>Reciente <FontAwesomeIcon icon={faArrowRight} style={{ marginLeft: 6 }} /></span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
     </main>

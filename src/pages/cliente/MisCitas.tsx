@@ -33,6 +33,7 @@ export const MisCitas: React.FC = () => {
     const [cancelLoading, setCancelLoading] = useState(false);
     const [rescheduleLoading, setRescheduleLoading] = useState(false);
     const [payingCitaId, setPayingCitaId] = useState<number | null>(null);
+    const [expandedCitaId, setExpandedCitaId] = useState<number | null>(null);
 
     useEffect(() => {
         loadCitas();
@@ -129,7 +130,7 @@ export const MisCitas: React.FC = () => {
     };
 
     const containerStyle: React.CSSProperties = {
-        maxWidth: '1040px',
+        maxWidth: '1280px',
         margin: '0 auto',
     };
 
@@ -233,6 +234,20 @@ export const MisCitas: React.FC = () => {
                 </div>
             </motion.div>
 
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 1, background: '#E5E7EB', border: '1px solid #E5E7EB', borderRadius: 8, overflow: 'hidden', marginBottom: 20 }}>
+                {[
+                    { label: 'Total de citas', value: citas.length },
+                    { label: 'Activas', value: citas.filter(c => c.estado_nombre === 'Pendiente' || c.estado_nombre === 'Confirmada').length },
+                    { label: 'Completadas', value: citas.filter(c => c.estado_nombre === 'Completada').length },
+                    { label: 'Canceladas', value: citas.filter(c => c.estado_nombre === 'Cancelada').length },
+                ].map(item => (
+                    <div key={item.label} style={{ background: '#fff', padding: '18px 22px' }}>
+                        <div style={{ color: '#64748B', fontSize: 12, fontWeight: 700, letterSpacing: '.05em', textTransform: 'uppercase' }}>{item.label}</div>
+                        <div style={{ color: colors.negroSuave, fontSize: 27, fontWeight: 700, marginTop: 5 }}>{item.value}</div>
+                    </div>
+                ))}
+            </div>
+
             {/* Filtros */}
             <div style={filtersStyle}>
                 <div style={{ color: colors.azulAcero, fontSize: 14, fontWeight: 700, padding: '0 4px' }}>
@@ -284,10 +299,25 @@ export const MisCitas: React.FC = () => {
                     </button>
                 </motion.div>
             ) : (
-                <div style={{ display: 'grid', gap: '20px' }}>
-                    {citasFiltradas.map((cita) => (
+                <div style={{ background: '#fff', border: '1px solid #E5E7EB', borderRadius: 8, overflowX: 'auto' }}>
+                  <div style={{ padding: '20px 22px', borderBottom: '1px solid #E5E7EB', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+                    <div><strong style={{ color: colors.negroSuave, fontSize: 17 }}>Registro de citas</strong><div style={{ color: '#64748B', fontSize: 13, marginTop: 4 }}>Consulta y administra tus reservas</div></div>
+                    <span style={{ color: '#64748B', fontSize: 13, whiteSpace: 'nowrap' }}>{citasFiltradas.length} {citasFiltradas.length === 1 ? 'resultado' : 'resultados'}</span>
+                  </div>
+                  <table style={{ width: '100%', minWidth: 850, borderCollapse: 'collapse', textAlign: 'left' }}>
+                    <thead><tr style={{ background: '#F8FAFC', color: '#64748B', fontSize: 12, textTransform: 'uppercase', letterSpacing: '.04em' }}>{['Cita', 'Fecha y hora', 'Servicio', 'Barbero / sucursal', 'Estado', 'Acciones'].map(label => <th key={label} scope="col" style={{ padding: '14px 18px', borderBottom: '1px solid #E5E7EB' }}>{label}</th>)}</tr></thead>
+                    <tbody>{citasFiltradas.map((cita) => (
+                      <React.Fragment key={cita.id}>
+                        <tr style={{ borderBottom: '1px solid #EDF0F3', color: colors.negroSuave, fontSize: 14 }}>
+                          <td style={{ padding: '18px' }}><strong>#{cita.id}</strong></td>
+                          <td style={{ padding: '18px', whiteSpace: 'nowrap' }}><strong>{formatDateOnly(cita.fecha)}</strong><div style={{ color: '#64748B', marginTop: 4 }}>{cita.hora_inicio.slice(0, 5)} h</div></td>
+                          <td style={{ padding: '18px' }}><strong>{cita.servicio_nombre}</strong><div style={{ color: colors.doradoClasico, marginTop: 4 }}>${Number(cita.servicio_precio).toFixed(2)}</div></td>
+                          <td style={{ padding: '18px' }}>{cita.barbero_nombre}<div style={{ color: '#64748B', marginTop: 4 }}>{cita.local_nombre || 'Barbería Carlyn'}</div></td>
+                          <td style={{ padding: '18px' }}><span style={{ display: 'inline-block', padding: '6px 10px', background: '#F4F5F7', color: '#475569', borderRadius: 20, fontSize: 12, fontWeight: 700 }}>{cita.estado_nombre === 'Pendiente' && Number(cita.monto_pagado || 0) <= 0 ? 'Pendiente de pago' : cita.estado_nombre}</span></td>
+                          <td style={{ padding: '18px' }}><button type="button" aria-expanded={expandedCitaId === cita.id} onClick={() => setExpandedCitaId(expandedCitaId === cita.id ? null : cita.id)} style={{ ...filterButtonStyle(false), whiteSpace: 'nowrap' }}>{expandedCitaId === cita.id ? 'Cerrar' : 'Administrar'}</button></td>
+                        </tr>
+                        {expandedCitaId === cita.id && <tr><td colSpan={6} style={{ padding: 16, background: '#F8FAFC' }}>
                         <CitaCard
-                            key={cita.id}
                             cita={cita}
                             onCancelar={(id) => {
                                 const citaToCancel = citas.find(c => c.id === id);
@@ -307,7 +337,10 @@ export const MisCitas: React.FC = () => {
                             onPagarAnticipo={handlePagarCita}
                             paying={payingCitaId === cita.id}
                         />
-                    ))}
+                        </td></tr>}
+                      </React.Fragment>
+                    ))}</tbody>
+                  </table>
                 </div>
             )}
 

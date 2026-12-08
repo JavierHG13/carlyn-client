@@ -52,6 +52,7 @@ export default defineConfig(({ mode }) => {
             { url: "/", revision: null },
             { url: "/login", revision: null },
             { url: "/contacto", revision: null },
+            { url: "/sucursal-cercana", revision: null },
             { url: "/politica-de-privacidad", revision: null },
             { url: "/terminos-y-condiciones", revision: null },
           ],
